@@ -1,0 +1,46 @@
+# MoscowWalks · Китайгородская стена — Apache / большинство виртуальных хостингов
+# Положите файл рядом с index.html. Страница статическая, маршруты живут после «#»,
+# поэтому переписывать адреса на index.html не нужно.
+
+<IfModule mod_mime.c>
+  AddType model/gltf-binary       .glb
+  AddType model/vnd.usdz+zip      .usdz
+  AddType image/webp              .webp
+  AddType font/woff2              .woff2
+  AddType font/ttf                .ttf
+  AddType text/javascript         .js
+  AddType image/svg+xml           .svg
+  AddCharset utf-8 .html .js .css .txt .md .json
+</IfModule>
+
+DirectoryIndex index.html
+Options -Indexes
+
+<IfModule mod_headers.c>
+  # Модели отдаются как двоичные файлы с того же сайта; CORS не мешает, если позже вынести их на CDN.
+  <FilesMatch "\.(glb|usdz)$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "public, max-age=604800"
+    Header unset Content-Disposition
+  </FilesMatch>
+  <FilesMatch "\.(webp|woff2|ttf|svg)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
+# USDZ и GLB уже сжаты внутри; повторное gzip-сжатие не нужно.
+<IfModule mod_deflate.c>
+  SetEnvIfNoCase Request_URI "\.(glb|usdz|webp|woff2)$" no-gzip
+</IfModule>
+
+# Служебная папка с инструкциями не нужна посетителям.
+<IfModule mod_alias.c>
+  RedirectMatch 404 /deploy/
+</IfModule>

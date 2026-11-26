@@ -1,0 +1,24 @@
+# Netlify и Cloudflare Pages читают этот файл из корня публикации.
+# Пути относительные к корню сайта; если страница лежит в /kitay-gorod/, допишите префикс.
+
+/*.glb
+  Content-Type: model/gltf-binary
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=604800
+
+/*.usdz
+  Content-Type: model/vnd.usdz+zip
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=604800
+
+/*.webp
+  Cache-Control: public, max-age=604800
+
+/fonts/*
+  Cache-Control: public, max-age=604800
+
+/*.html
+  Cache-Control: no-cache
+
+/*
+  X-Content-Type-Options: nosniff
