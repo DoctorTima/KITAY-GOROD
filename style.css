@@ -68,3 +68,17 @@ h1,h2{hyphens:manual;overflow-wrap:break-word}
  .field-name{font-size:15px}.field-name small{font-size:12px}}
 @media(max-width:430px){.mast .for-guide{padding:2px 9px}}
 @media(prefers-reduced-motion:reduce){.was-here{animation:none}}
+/* Макет всей стены: план-подложка, номера башен и переходы */
+.stage.has-map .model-note{display:none}
+.wall-pins{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.wall-pins .pin{position:absolute;left:0;top:0;width:26px;height:26px;margin:-26px 0 0 -13px;border-radius:50%;background:var(--paper);border:1.5px solid var(--red);color:var(--deep);font:650 12px/1 var(--sans);font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;pointer-events:auto;box-shadow:0 1px 3px rgba(40,39,34,.28);will-change:transform}
+.wall-pins .pin::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.wall-pins .pin:hover{background:#efe1cf}
+.wall-pins .pin.on{background:var(--red);border-color:var(--deep);color:#fff;z-index:2}
+.wall-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;margin-top:8px;align-items:center}
+.wall-nav>button{border:1px solid var(--rule);min-height:44px;font-size:22px;line-height:1;color:var(--red)}
+.wall-nav>button:hover{border-color:var(--red)}
+.wall-nav select{min-height:44px;width:100%;border:1px solid var(--rule);border-radius:0;background:var(--paper);color:var(--ink);padding:0 12px;font-size:15px}
+.wall-nav .wall-open{grid-column:1/-1;justify-content:flex-start;color:var(--red);border-color:var(--red)}
+.wall-nav .wall-open:hover{background:var(--red);color:#fff}
+.map-credit{margin-top:8px}

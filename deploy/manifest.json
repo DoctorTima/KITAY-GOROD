@@ -17,13 +17,13 @@
   },
   {
    "path": "README.md",
-   "size": 7098,
-   "sha256": "5f395e6f4581646eb53c193fc83468069cb0721c61553617953ca2abc02dd919"
+   "size": 7799,
+   "sha256": "1803fdb4a65adca7a28c34e3a082d68c9d50a4189ed07b0a455b5f1ef3d0b5de"
   },
   {
    "path": "app.js",
-   "size": 27622,
-   "sha256": "99d6adafe7b89202eb34b4bab9138848aaf93cb8168b8ad2e6fdaef875cac8b2"
+   "size": 32337,
+   "sha256": "0c553762ff4217dce034b148b5f473144b216067e0127e993a838efbed04167d"
   },
   {
    "path": "ar-mini.svg",
@@ -219,6 +219,11 @@
    "path": "media/route-plan.webp",
    "size": 216572,
    "sha256": "e750f298428e334873bbaa7a61702f0aade4bdfcd70268fa26f637d5536655a8"
+  },
+  {
+   "path": "media/wall-map.webp",
+   "size": 887990,
+   "sha256": "619fb770dc9eb3635eabec34b19363e5d2b3d1f0028165b4d33f943cb5632f8e"
   },
   {
    "path": "models/bird-1629.glb",
@@ -677,13 +682,13 @@
   },
   {
    "path": "posters/wall-1629.webp",
-   "size": 8676,
-   "sha256": "88462487863c3ad3209de14911816be1a0a2e78304b435dc8d985d60e4442755"
+   "size": 58494,
+   "sha256": "50f668fe53caf2e8c1a9d69cd07bccc2a18c6bfd4c38ddecb5a5c5bca16188f8"
   },
   {
    "path": "posters/wall-1913.webp",
-   "size": 6014,
-   "sha256": "940cb5b148274fd6eb72a7d61bdadfd59ff101c85c952b64aaaab5ee542956e6"
+   "size": 57628,
+   "sha256": "814eb1ca0df483e14d53e87e50fe828d194c5c192ce2e2e8516b100955b6cd25"
   },
   {
    "path": "posters/water-1629.webp",
@@ -702,8 +707,8 @@
   },
   {
    "path": "style.css",
-   "size": 17849,
-   "sha256": "85e48f03bee6bfe4707829fd3fbd20237f3ed59ebf375e6376bfa9d1032de110"
+   "size": 19304,
+   "sha256": "97e810c0dadcff56272624a621b2c43dd40e237540122349e1a8317b78f86619"
   },
   {
    "path": "vendor/GLTFLoader.js",
@@ -737,8 +742,13 @@
   },
   {
    "path": "viewer.js",
-   "size": 5548,
-   "sha256": "d40f0b0f055471c3ff54aaee035bab92e435ed34755afec4f1ad44e48940a1d7"
+   "size": 7136,
+   "sha256": "b942e9f11e636d628dda97fab296530dc1c6bafad52aac15ac41d92cfb3b863f"
+  },
+  {
+   "path": "wallmap.js",
+   "size": 5536,
+   "sha256": "a68ca6df311786651fa87c088d0469610b07f1940590e0fa169d2fbe624ca73c"
   }
  ]
 }

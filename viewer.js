@@ -20,8 +20,9 @@ window.TowerViewer = function (container, options = {}) {
   const fill=new T.DirectionalLight(0xdde8f2,.36);fill.position.set(2,1,1);scene.add(fill);
   const floor=new T.Mesh(new T.PlaneGeometry(80,80),new T.ShadowMaterial({opacity:.19}));
   floor.rotation.x=-Math.PI/2; floor.receiveShadow=true;scene.add(floor);
-  let model=null, extent=null, disposed=false, started=false, observer=null, initial=null;
-  function draw(){if(!disposed)renderer.render(scene,camera);}
+  let model=null, extent=null, disposed=false, started=false, observer=null, initial=null, anim=0;
+  const hooks=[];
+  function draw(){if(disposed)return;renderer.render(scene,camera);for(const f of hooks)f();}
   function resize(){
     const w=Math.max(container.clientWidth,20),h=Math.max(container.clientHeight,20);
     renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();if(extent) fit();else draw();
@@ -46,7 +47,7 @@ window.TowerViewer = function (container, options = {}) {
     }
     controls.target.copy(dest);camera.position.copy(dest).addScaledVector(dir.normalize(),distance);
     camera.near=Math.max(.00035,span*.002);camera.far=span*24+3;camera.updateProjectionMatrix();
-    controls.minDistance=span*.3;controls.maxDistance=span*8;
+    controls.minDistance=span*(whole?.05:.3);controls.maxDistance=span*8;
     key.position.copy(center).add(new T.Vector3(-1.2,2.1,-1.4).multiplyScalar(span));
     key.target.position.copy(center);const sc=key.shadow.camera;
     sc.left=sc.bottom=-span;sc.right=sc.top=span;sc.near=span*.03;sc.far=span*6;sc.updateProjectionMatrix();key.shadow.normalBias=span*.001;
@@ -59,6 +60,7 @@ window.TowerViewer = function (container, options = {}) {
     maps.forEach(t=>{if(t.image&&typeof t.image.close==='function')t.image.close();t.dispose();});mats.forEach(m=>m.dispose());geo.forEach(g=>g.dispose());
   }
   controls.addEventListener('change',draw);
+  controls.addEventListener('start',()=>cancelAnimationFrame(anim));
   resize();if(window.ResizeObserver){ observer=new ResizeObserver(resize);observer.observe(container);}
   async function load(url){
     if(started)throw Error('Выберите новую сцену.');started=true;
@@ -70,7 +72,7 @@ window.TowerViewer = function (container, options = {}) {
     fit();draw();return true;
   }
   function step(op){
-    if(!extent)return;
+    if(!extent)return;cancelAnimationFrame(anim);
     if(op==='home'){camera.position.copy(initial.p);controls.target.copy(initial.t);}
     else {
       const v=camera.position.clone().sub(controls.target);
@@ -80,5 +82,24 @@ window.TowerViewer = function (container, options = {}) {
     }
     controls.update();draw();
   }
-  return { load, step, draw, renderer, scene, close(){disposed=true;if(observer)observer.disconnect();controls.dispose();release(scene);renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();} };
+  /* Плавный перелёт камеры: цель и точка обзора; при prefers-reduced-motion — сразу. */
+  function flyTo(target,position,ms=800){
+    cancelAnimationFrame(anim);
+    const still=!ms||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(still){controls.target.copy(target);camera.position.copy(position);controls.update();draw();return;}
+    const t0=controls.target.clone(),s0=new T.Spherical().setFromVector3(camera.position.clone().sub(t0)),s1=new T.Spherical().setFromVector3(position.clone().sub(target));
+    let dth=s1.theta-s0.theta;dth=Math.atan2(Math.sin(dth),Math.cos(dth));
+    const r0=Math.log(Math.max(s0.radius,1e-6)),r1=Math.log(Math.max(s1.radius,1e-6)),start=performance.now();
+    const tick=now=>{
+      const k=Math.min(1,(now-start)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+      const t=t0.clone().lerp(target,e),sp=new T.Spherical(Math.exp(r0+(r1-r0)*e),s0.phi+(s1.phi-s0.phi)*e,s0.theta+dth*e);
+      controls.target.copy(t);camera.position.copy(t).add(new T.Vector3().setFromSpherical(sp));controls.update();draw();
+      if(k<1&&!disposed)anim=requestAnimationFrame(tick);
+    };
+    anim=requestAnimationFrame(tick);
+  }
+  return { load, step, draw, flyTo, renderer, scene, camera, controls,
+    get model(){return model;}, home(){return initial?{t:initial.t.clone(),p:initial.p.clone()}:null;},
+    onRender(f){hooks.push(f);},
+    close(){disposed=true;cancelAnimationFrame(anim);hooks.length=0;if(observer)observer.disconnect();controls.dispose();release(scene);renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();} };
 };

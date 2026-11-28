@@ -11,7 +11,7 @@ const path=(o,y)=>'#object/'+o.slug+'/'+y;
 const pad=n=>String(n).padStart(2,'0');
 const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const legalYears=[1629,1913], ordered=y=>D.order.filter(k=>O[k].versions[y]);
-let year=1913, sceneView=null, sceneNumber=0, libs=null, qrLib=null, lastSection='', lastDetail='', cameFrom='route', returnTo='';
+let wallFocus='', wallReset=null, year=1913, sceneView=null, sceneNumber=0, libs=null, qrLib=null, lastSection='', lastDetail='', cameFrom='route', returnTo='';
 
 function fade(node,ms){if(node&&node.animate&&!reduced())node.animate([{opacity:.35},{opacity:1}],{duration:ms||250,easing:'ease-out'});}
 function fillYears(node,y,allowed,fn){
@@ -56,7 +56,7 @@ function modelAssets(){
  })().catch(err=>{libs=null;throw err;});
  return libs;
 }
-function disposeScene(){sceneNumber++;if(sceneView){sceneView.close();sceneView=null;}}
+function disposeScene(){sceneNumber++;wallReset=null;if(sceneView){sceneView.close();sceneView=null;}}
 function yearNumber(y){return legalYears.includes(Number(y))?Number(y):null;}
 function sizeText(v){const [x,h,z]=v.sizeM.map(n=>Math.round(n*100));return {x,h,z};}
 
@@ -218,6 +218,56 @@ function modelNote(o,y){
 }
 
 /* ---------- карточка остановки ---------- */
+/* Макет всей стены: подложка-план и переходы между башнями (номера на макете, список, ‹ ›). */
+async function wallNav(view,y,ui){
+ const {stage,visual,modelbar,status,badge,keys,stamp}=ui;
+ status.textContent='Модель открыта. Подкладываем план Хотева…';
+ let map;
+ try{await loadScript('wallmap.js',()=>window.WallMap);if(stamp!==sceneNumber)return;map=await window.WallMap(view,{route:D.route,image:'media/wall-map.webp',rect:[210,23,603]});}
+ catch(e){if(stamp===sceneNumber)status.textContent='Модель открыта. План-подложка не загрузился, но макет можно вращать.';return;}
+ if(stamp!==sceneNumber)return;
+ const T=window.THREE,ids=ordered(y).filter(k=>k!=='wall'&&map.anchors[k]),list=['',...ids];
+ const layer=E('div','wall-pins'),pins={};layer.setAttribute('aria-hidden','true');
+ for(const k of ids){const b=btn(String(O[k].n),()=>go(k),'pin');b.tabIndex=-1;b.title=O[k].n+' · '+O[k].title;pins[k]=b;layer.append(b);}
+ stage.append(layer);stage.classList.add('has-map');
+ const bar=E('div','wall-nav'),sel=E('select');sel.setAttribute('aria-label','Башня на макете');
+ sel.append(new Option('Вся стена · обзор',''));for(const k of ids)sel.append(new Option(O[k].n+' · '+O[k].title,k));
+ const step=d=>{const i=list.indexOf(wallFocus);go(list[(i+d+list.length)%list.length]);};
+ const prev=btn('‹',()=>step(-1)),next=btn('›',()=>step(1));prev.setAttribute('aria-label','Предыдущая башня');next.setAttribute('aria-label','Следующая башня');
+ const open=A('#','','secondary wall-open');open.hidden=true;
+ sel.onchange=()=>go(sel.value);bar.append(prev,sel,next,open);
+ const credit=note('Подложка — лист плана А. Хотева, 1852–1853 (общественное достояние)'+(y===1629?'; застройка на нём — середины XIX века, стена — в облике 1629 года':'')+'. '+(badge?badge.textContent:''),'caption map-credit');
+ visual.insertBefore(bar,modelbar);visual.insertBefore(credit,modelbar);
+ keys.textContent='Клавиши в окне модели: ← → поворот, + − масштаб, 0 вся стена, PageUp / PageDown — соседняя башня.';
+ view.renderer.domElement.addEventListener('keydown',ev=>{const d={PageDown:1,']':1,PageUp:-1,'[':-1}[ev.key];if(d){ev.preventDefault();step(d);}});
+ const v=new T.Vector3();
+ function place(){
+  const w=stage.clientWidth,h=stage.clientHeight,taken=[];
+  for(const k of ids.includes(wallFocus)?[wallFocus,...ids.filter(i=>i!==wallFocus)]:ids){
+   const a=map.anchors[k],p=pins[k];v.set(a.x,a.top,a.z).project(view.camera);
+   const x=(v.x+1)/2*w,yy=(1-v.y)/2*h-3,show=v.z<1&&x>8&&x<w-8&&yy>30&&yy<h+4&&!taken.some(q=>Math.abs(q[0]-x)<25&&Math.abs(q[1]-yy)<25);
+   p.style.visibility=show?'':'hidden';if(show){taken.push([x,yy]);p.style.transform='translate('+x.toFixed(1)+'px,'+yy.toFixed(1)+'px)';}
+  }
+ }
+ function mark(k){
+  wallFocus=k;sel.value=k;for(const i of ids)pins[i].classList.toggle('on',i===k);
+  if(k){const o=O[k];open.href=path(o,y)+(device()==='other'?'/3d':'');open.textContent='Открыть: '+o.title+' →';open.hidden=false;status.textContent=o.n+' · '+o.title+' · '+y+'. Вращайте вокруг башни или переходите к соседней.';}
+  else{open.hidden=true;status.textContent='Вся стена на плане Хотева. Коснитесь номера на макете или выберите башню в списке.';}
+  place();
+ }
+ function go(k,instant){
+  if(!k){const h=view.home();if(h)view.flyTo(h.t,h.p,instant?0:850);mark('');return;}
+  // смотрим с той же стороны, что и обзор: север вверху, надписи плана читаются, соседние башни — простым сдвигом
+  const a=map.anchors[k],target=new T.Vector3(a.x,(a.base+a.top)/2,a.z),h=view.home(),out=h?h.p.clone().sub(h.t).setY(0):new T.Vector3(0,0,1);
+  if(out.lengthSq()<1e-9)out.set(0,0,1);out.normalize();
+  const dist=Math.min(.34,Math.max(.14,a.size*5.2)),tilt=.98,pos=target.clone().addScaledVector(out,Math.sin(tilt)*dist);pos.y+=Math.cos(tilt)*dist;
+  view.flyTo(target,pos,instant?0:900);mark(k);
+ }
+ wallReset=()=>mark('');
+ if(!ids.includes(wallFocus))wallFocus='';
+ view.onRender(place);
+ go(wallFocus,true);
+}
 function detail(o,y,missing,auto3d){
  disposeScene();year=y;const section=$('detail');section.replaceChildren();const stamp=sceneNumber;
  section.append(cameFrom==='guide'?A('#guide','← К списку экскурсовода','back'):A('#route','← К маршруту','back'));
@@ -234,7 +284,7 @@ function detail(o,y,missing,auto3d){
  stage.append(poster,web,go);if(badge)stage.append(badge);visual.append(stage,modelbar,status);
  const {x,h,z}=sizeText(v);visual.append(note('Масштаб 1:'+v.scale+' · '+x+' × '+z+' см в плане · высота '+h+' см при открытии в AR. Масштаб можно изменить.','dims'));
  for(const [op,label,alt] of [['left','↶','Повернуть влево'],['right','↷','Повернуть вправо'],['in','+','Приблизить'],['out','−','Отдалить'],['home','Исходный вид','Вернуть исходный вид']]){
-  const b=btn(label,()=>sceneView?.step(op));b.setAttribute('aria-label',alt);modelbar.append(b);
+  const b=btn(label,()=>{sceneView?.step(op);if(op==='home'&&wallReset)wallReset();});b.setAttribute('aria-label',alt);modelbar.append(b);
  }
  const keys=E('p','caption keys','Клавиши в окне модели: ← → поворот, + − масштаб, 0 исходный вид.');keys.hidden=true;visual.append(keys);
  async function openScene(){
@@ -246,7 +296,8 @@ function detail(o,y,missing,auto3d){
    poster.hidden=true;go.hidden=true;modelbar.hidden=false;keys.hidden=false;
    status.textContent='Модель открыта. Поверните её пальцем, мышью или кнопками.';
    mine.renderer.domElement.tabIndex=0;
-   mine.renderer.domElement.addEventListener('keydown',ev=>{const m={ArrowLeft:'left',ArrowRight:'right','+':'in','=':'in','-':'out','0':'home'}[ev.key];if(m){ev.preventDefault();mine.step(m);}});
+   mine.renderer.domElement.addEventListener('keydown',ev=>{const m={ArrowLeft:'left',ArrowRight:'right','+':'in','=':'in','-':'out','0':'home'}[ev.key];if(m){ev.preventDefault();mine.step(m);if(m==='home'&&wallReset)wallReset();}});
+   if(o.id==='wall')wallNav(mine,y,{stage,visual,modelbar,status,badge,keys,stamp});
   }catch(e){
    if(stamp===sceneNumber){
     if(sceneView){sceneView.close();sceneView=null;}
