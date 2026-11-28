@@ -29,7 +29,7 @@ function device(){
 }
 // Scene Viewer: абсолютный HTTPS-адрес GLB выбранной версии и возврат на эту же карточку и год.
 function intentFor(o,y){
- const file=new URL(o.versions[y].glb,document.baseURI),fallback=new URL(location.href);
+ const file=new URL(o.versions[y].arGlb||o.versions[y].glb,document.baseURI),fallback=new URL(location.href);
  fallback.searchParams.set('ar_fallback','1');fallback.hash=path(o,y).slice(1);
  return 'intent://arvr.google.com/scene-viewer/1.0?file='+encodeURIComponent(file.href)+'&mode=ar_preferred&resizable=true&title='+encodeURIComponent(o.title+' · '+y)+'#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url='+encodeURIComponent(fallback.href)+';end;';
 }
@@ -200,7 +200,7 @@ function arBlock(o,y){
  }
  const links=E('div','sub-actions');links.append(shareButton(o,y));
  for(const kind of ['usdz','glb']){
-  const a=A(v[kind],kind.toUpperCase()+' ↓');a.download=v[kind].split('/').pop();a.type=kind==='glb'?'model/gltf-binary':'model/vnd.usdz+zip';
+  const f=kind==='glb'?(v.arGlb||v.glb):v.usdz,a=A(f,kind.toUpperCase()+' ↓');a.download=f.split('/').pop();a.type=kind==='glb'?'model/gltf-binary':'model/vnd.usdz+zip';
   a.setAttribute('aria-label','Скачать '+kind.toUpperCase()+' · '+o.title+' · '+y);links.append(a);
  }
  area.append(links);return area;
@@ -236,7 +236,7 @@ async function wallNav(view,y,ui){
  const prev=btn('‹',()=>step(-1)),next=btn('›',()=>step(1));prev.setAttribute('aria-label','Предыдущая башня');next.setAttribute('aria-label','Следующая башня');
  const open=A('#','','secondary wall-open');open.hidden=true;
  sel.onchange=()=>go(sel.value);bar.append(prev,sel,next,open);
- const credit=note('Подложка — лист плана А. Хотева, 1852–1853 (общественное достояние)'+(y===1629?'; застройка на нём — середины XIX века, стена — в облике 1629 года':'')+'. '+(badge?badge.textContent:''),'caption map-credit');
+ const credit=note('Подложка — лист плана А. Хотева, 1852–1853 (общественное достояние)'+(y===1629?'; застройка на нём — середины XIX века, стена — в облике 1629 года':'')+'. '+(badge?badge.textContent+' ':'')+'В AR макет стоит на этом же листе, на подставке.','caption map-credit');
  visual.insertBefore(bar,modelbar);visual.insertBefore(credit,modelbar);
  keys.textContent='Клавиши в окне модели: ← → поворот, + − масштаб, 0 вся стена, PageUp / PageDown — соседняя башня.';
  view.renderer.domElement.addEventListener('keydown',ev=>{const d={PageDown:1,']':1,PageUp:-1,'[':-1}[ev.key];if(d){ev.preventDefault();step(d);}});

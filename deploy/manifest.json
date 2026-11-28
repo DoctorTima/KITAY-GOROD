@@ -17,13 +17,13 @@
   },
   {
    "path": "README.md",
-   "size": 7799,
-   "sha256": "1803fdb4a65adca7a28c34e3a082d68c9d50a4189ed07b0a455b5f1ef3d0b5de"
+   "size": 8224,
+   "sha256": "00f59bc3ae95dc0ef6081afa975f8c5167746a87a445634869033ffae7667d96"
   },
   {
    "path": "app.js",
-   "size": 32337,
-   "sha256": "0c553762ff4217dce034b148b5f473144b216067e0127e993a838efbed04167d"
+   "size": 32475,
+   "sha256": "a185790fad9b016120aa657fb6ed8bd19956317f252dbead5ab7885702ce516a"
   },
   {
    "path": "ar-mini.svg",
@@ -37,8 +37,8 @@
   },
   {
    "path": "catalog.js",
-   "size": 88203,
-   "sha256": "0342c085710062d88f33e6dd63e06a94c0c86d53ab1ad21a58b07df1bd38e986"
+   "size": 88278,
+   "sha256": "52847f4dba9c5eab6264dde0b0bbbfb451dbbd9a0ec0bf64ba8e4c03c60206a5"
   },
   {
    "path": "deploy/README.md",
@@ -47,8 +47,8 @@
   },
   {
    "path": "deploy/check_deploy.py",
-   "size": 7234,
-   "sha256": "e4b8a32348d7d62a85fb75f1a4aab3d3c59795a2354ca8bde4c66b149b0742b1"
+   "size": 7411,
+   "sha256": "ef2a394768035afdf52090cdc138db0f0aab14ed0766192aad4e53752f1f3467"
   },
   {
    "path": "deploy/hosting/.htaccess",
@@ -496,24 +496,34 @@
    "sha256": "9e5bc243226b064823ab09ec2655688c35cf2511a9ae8d4b73b8c23af322d55d"
   },
   {
+   "path": "models/wall-1629-ar.glb",
+   "size": 3791992,
+   "sha256": "711ddc746cabf6a7e97fc1e08c6577069abf7c2fdc9726e160352866fa0f6a4f"
+  },
+  {
+   "path": "models/wall-1629-ar.usdz",
+   "size": 3060654,
+   "sha256": "42eca905746edd58d8db90d4b870d1435672105f1530c1a4e1af97b04fd043c9"
+  },
+  {
    "path": "models/wall-1629.glb",
    "size": 1982304,
    "sha256": "4f3bbb449bd0be1e0e9bb4b39dc6f45e616c868662f1b64c3b0cf82cbd2c001f"
   },
   {
-   "path": "models/wall-1629.usdz",
-   "size": 1566793,
-   "sha256": "62863c14c28406ae8bb0ebd232cd76b7f0d122ea934780304304b4dd93100950"
+   "path": "models/wall-1913-ar.glb",
+   "size": 7071456,
+   "sha256": "75453da1f4bfcb7b49969e6fd4aebed626c7c6c237f9d16e995850fe6ace16a9"
+  },
+  {
+   "path": "models/wall-1913-ar.usdz",
+   "size": 6118007,
+   "sha256": "08cc0115fb5c586d0940420e89cf1879a3a5812f4c62856ae3b0799886bfe452"
   },
   {
    "path": "models/wall-1913.glb",
    "size": 5261764,
    "sha256": "eccccbd778591aef26fbce30f77668af09d45c6a567e4a39d31312b6261294f4"
-  },
-  {
-   "path": "models/wall-1913.usdz",
-   "size": 4624850,
-   "sha256": "342186388bef7b91c1e5947cda47348c60fc10d2a838b5bfd8a0eb61b8a03528"
   },
   {
    "path": "models/water-1629.glb",
@@ -709,6 +719,11 @@
    "path": "style.css",
    "size": 19304,
    "sha256": "97e810c0dadcff56272624a621b2c43dd40e237540122349e1a8317b78f86619"
+  },
+  {
+   "path": "tools/make_wall_ar.py",
+   "size": 17332,
+   "sha256": "a35d88ab8cec6ff197256ad1089ba90c7a15e270539b22ab6441614d96bd9b2b"
   },
   {
    "path": "vendor/GLTFLoader.js",

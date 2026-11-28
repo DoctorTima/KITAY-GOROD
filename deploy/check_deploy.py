@@ -108,7 +108,9 @@ def remote_check(base, full):
     models = [p for p, pr in results if p.endswith((".glb", ".usdz")) and not pr]
     posters = [p for p, pr in results if p.startswith("posters/") and not pr]
     print(f"\nПроверено {len(results)} адресов: {len(results) - len(bad)} в порядке, {len(bad)} с замечаниями.")
-    print(f"Модели GLB/USDZ в порядке: {len(models)} из 64 · постеры: {len(posters)} из 32.")
+    want_m = sum(1 for i in MANIFEST["files"] if i["path"].startswith("models/"))
+    want_p = sum(1 for i in MANIFEST["files"] if i["path"].startswith("posters/"))
+    print(f"Модели GLB/USDZ в порядке: {len(models)} из {want_m} · постеры: {len(posters)} из {want_p}.")
     glb = urllib.parse.urljoin(base, MANIFEST["example"]["glb"])
     back = base + "?ar_fallback=1#object/" + MANIFEST["example"]["route"]
     intent = ("intent://arvr.google.com/scene-viewer/1.0?file=" + urllib.parse.quote(glb, safe="")
