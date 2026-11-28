@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Схематичный рисунок вестибюля станции «Красные Ворота»: арки, вложенные одна в другую">
+  <rect width="400" height="300" fill="#141416"/>
+  <g fill="none" stroke="#EDE9E3" stroke-width="3" stroke-linecap="round">
+    <path d="M60 250 V160 A140 140 0 0 1 340 160 V250"/>
+    <path d="M95 250 V170 A105 105 0 0 1 305 170 V250"/>
+    <path d="M130 250 V180 A70 70 0 0 1 270 180 V250"/>
+    <path d="M165 250 V196 A35 35 0 0 1 235 196 V250"/>
+  </g>
+  <path d="M30 250 H370" stroke="#D93A35" stroke-width="3"/>
+</svg>

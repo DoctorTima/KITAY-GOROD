@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", "__pycache__"}
+SKIP_DIRS = {".git", "__pycache__", "krasnye-vorota"}  # соседний проект проверяется отдельно
 
 files = []
 for f in sorted(ROOT.rglob("*")):

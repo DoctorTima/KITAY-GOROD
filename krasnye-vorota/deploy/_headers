@@ -1,0 +1,24 @@
+# Заголовки для Netlify и Cloudflare Pages: обе платформы читают _headers из папки публикации (dist/).
+# Основа — prototype/_headers. Один и тот же заголовок не задаётся в двух пересекающихся правилах:
+# Cloudflare склеивает повторы через запятую.
+
+/*
+  X-Robots-Tag: noindex
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), payment=(), usb=(), xr-spatial-tracking=(self)
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' data: blob:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'
+
+/assets/models/*.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: public, max-age=604800
+
+/assets/models/*.usdz
+  Content-Type: model/vnd.usdz+zip
+  Cache-Control: public, max-age=604800
+
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/vendor/*
+  Cache-Control: public, max-age=604800

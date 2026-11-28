@@ -17,8 +17,8 @@
   },
   {
    "path": "README.md",
-   "size": 8224,
-   "sha256": "00f59bc3ae95dc0ef6081afa975f8c5167746a87a445634869033ffae7667d96"
+   "size": 8591,
+   "sha256": "770dcce0c93d5f5723ca90fb402b071933437964ec01b7a482898d632e7ac82e"
   },
   {
    "path": "app.js",
@@ -77,8 +77,8 @@
   },
   {
    "path": "deploy/make_manifest.py",
-   "size": 1217,
-   "sha256": "91eeaef83c709f99df98b4d3761a44784c7f633dca1af58729a6dfa8e7f3b7a7"
+   "size": 1308,
+   "sha256": "5c0442f3cff255c41ab952b0ec76507c104c067a12a595bbb13235502e4d6f91"
   },
   {
    "path": "deploy/serve.py",

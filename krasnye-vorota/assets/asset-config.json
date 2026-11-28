@@ -1,0 +1,151 @@
+{
+  "modelStatus": "ready",
+  "statusScope": "Локальные файлы проекта; адреса после публикации проверить отдельно",
+  "viewerGlbUrl": "assets/models/red_gates_web.meshopt.glb",
+  "fallbackGlbUrl": "assets/models/red_gates_web.glb",
+  "modelGlbUrl": "assets/models/red_gates_tabletop.glb",
+  "modelUsdzUrl": "assets/models/red_gates_tabletop.usdz",
+  "posterUrl": "assets/poster/hero.jpg",
+  "units": "metres",
+  "upAxis": "Y",
+  "frontAxis": "+Z",
+  "tabletopScale": 0.02,
+  "tabletopHeightM": 0.52,
+  "animation": {
+    "name": "reconstruct",
+    "durationSeconds": 8,
+    "initialTime": 7.999,
+    "loop": false
+  },
+  "hotspots": [
+    {
+      "id": "main_arch",
+      "node": "ANCHOR_main_arch",
+      "fullsizePosition": [
+        0,
+        8.8,
+        3.15
+      ],
+      "tabletopPosition": [
+        0,
+        0.176,
+        0.063
+      ]
+    },
+    {
+      "id": "medallion",
+      "node": "ANCHOR_medallion",
+      "fullsizePosition": [
+        -5.77,
+        6.2,
+        3.3
+      ],
+      "tabletopPosition": [
+        -0.1154,
+        0.124,
+        0.066
+      ]
+    },
+    {
+      "id": "eagle",
+      "node": "ANCHOR_eagle",
+      "fullsizePosition": [
+        0,
+        14.45,
+        2.6
+      ],
+      "tabletopPosition": [
+        0,
+        0.289,
+        0.052
+      ]
+    },
+    {
+      "id": "drapery",
+      "node": "ANCHOR_drapery",
+      "fullsizePosition": [
+        0,
+        19.1,
+        2.5
+      ],
+      "tabletopPosition": [
+        0,
+        0.382,
+        0.05
+      ]
+    },
+    {
+      "id": "fama",
+      "node": "ANCHOR_fama",
+      "fullsizePosition": [
+        0,
+        24.5,
+        0.25
+      ],
+      "tabletopPosition": [
+        0,
+        0.49,
+        0.005
+      ]
+    }
+  ],
+  "viewerGlbCompression": "EXT_meshopt_compression + KHR_mesh_quantization (исходник: assets-src/models/red_gates_web.glb, скрипт scripts/optimize-model.mjs)",
+  "films": {
+    "platform": {
+      "mp4": "assets/video/metro-platform.mp4",
+      "start": "assets/video/metro-platform-start.jpg",
+      "end": "assets/video/metro-platform-end.jpg"
+    },
+    "escalator": {
+      "mp4": "assets/video/metro-escalator.mp4",
+      "start": "assets/video/metro-escalator-start.jpg",
+      "end": "assets/video/metro-escalator-end.jpg"
+    },
+    "vestibule": {
+      "mp4": "assets/video/metro-vestibule.mp4",
+      "start": "assets/video/metro-vestibule-start.jpg",
+      "end": "assets/video/metro-vestibule-end.jpg"
+    },
+    "h1704": {
+      "mp4": "assets/video/hist-1704.mp4",
+      "start": "assets/video/hist-1704-start.jpg",
+      "end": "assets/video/hist-1704-end.jpg"
+    },
+    "h1742": {
+      "mp4": "assets/video/hist-1742.mp4",
+      "start": "assets/video/hist-1742-start.jpg",
+      "end": "assets/video/hist-1742-end.jpg"
+    },
+    "h1748": {
+      "mp4": "assets/video/hist-1748.mp4",
+      "start": "assets/video/hist-1748-start.jpg",
+      "end": "assets/video/hist-1748-end.jpg"
+    },
+    "h1753": {
+      "mp4": "assets/video/hist-1753.mp4",
+      "start": "assets/video/hist-1753-start.jpg",
+      "end": "assets/video/hist-1753-end.jpg"
+    },
+    "y1927gates": {
+      "mp4": "assets/video/y1927-gates.mp4",
+      "start": "assets/video/y1927-gates-start.jpg",
+      "end": "assets/video/y1927-gates-end.jpg"
+    },
+    "y1927dismantle": {
+      "mp4": "assets/video/y1927-dismantle.mp4",
+      "start": "assets/video/y1927-dismantle-start.jpg",
+      "end": "assets/video/y1927-dismantle-end.jpg"
+    },
+    "y1927square": {
+      "mp4": "assets/video/y1927-square.mp4",
+      "start": "assets/video/y1927-square-start.jpg",
+      "end": "assets/video/y1927-square-end.jpg"
+    }
+  },
+  "filmsNote": "Сцены метро: 3D-визуализации DGC.Interactive (Blender), 1280×720, H.264",
+  "buildSeq": {
+    "base": "assets/video/build/build-",
+    "count": 25
+  },
+  "histNote": "Сцены улики 4 и 1927 года: 3D-визуализации DGC.Interactive (Blender), 1280×720, H.264"
+}
