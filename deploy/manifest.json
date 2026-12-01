@@ -722,8 +722,8 @@
   },
   {
    "path": "style.css",
-   "size": 21816,
-   "sha256": "1a90fa3a5d819bcff55f3ae7a51ab53ef658d6d347d28d9c4986db9e484c3fe0"
+   "size": 22147,
+   "sha256": "d858271d2f6b06f891c3e981f31d49570a612ff7aea0e432dc934c749e217245"
   },
   {
    "path": "tools/make_wall_ar.py",

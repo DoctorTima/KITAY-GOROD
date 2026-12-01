@@ -120,3 +120,7 @@ h1,h2,h3{letter-spacing:-.012em;font-weight:600}
 @media(max-width:430px){.identity img{height:30px}}
 .stage{background:#eae5db}
 h1,h2,h3,.hero h1,.section-title h2,.subsection h1,.detail-head h1{font-weight:500}
+/* Заголовки гротеском Golos */
+h1,h2,h3,.hero h1,.section-title h2,.subsection h1,.detail-head h1,.detail-foot h2,.gallery-title{font-family:var(--sans);font-weight:600;letter-spacing:-.025em}
+.hero h1{letter-spacing:-.035em;line-height:1}
+.section-title h2,.subsection h1,.detail-head h1{letter-spacing:-.03em}
