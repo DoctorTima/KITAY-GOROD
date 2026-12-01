@@ -22,8 +22,8 @@
   },
   {
    "path": "app.js",
-   "size": 32475,
-   "sha256": "a185790fad9b016120aa657fb6ed8bd19956317f252dbead5ab7885702ce516a"
+   "size": 32378,
+   "sha256": "521195c25182d2211f499015dd6d5c28f217222da0dc2c724f6f7c763c67bb17"
   },
   {
    "path": "ar-mini.svg",
@@ -117,8 +117,8 @@
   },
   {
    "path": "index.html",
-   "size": 6934,
-   "sha256": "8e96c7905390f44be82681f177a415c1b8d52cce994c6115462832b1481a53f1"
+   "size": 6967,
+   "sha256": "8e28be116d99087c73cd3b8dd57d86bea7291fd58ed360b03de04bd73eff1957"
   },
   {
    "path": "media/C01.webp",
@@ -214,6 +214,11 @@
    "path": "media/R03.webp",
    "size": 894982,
    "sha256": "ddd0ad113f312202a5c0a24710d3a51c9e9f13617091e274b853819123d3868c"
+  },
+  {
+   "path": "media/mw-logo.png",
+   "size": 18391,
+   "sha256": "2447d6e42d7820b60a6da682f14f7fd906a57749709ad92a6479d7d01b4247a9"
   },
   {
    "path": "media/route-plan.webp",
@@ -717,8 +722,8 @@
   },
   {
    "path": "style.css",
-   "size": 19304,
-   "sha256": "97e810c0dadcff56272624a621b2c43dd40e237540122349e1a8317b78f86619"
+   "size": 21816,
+   "sha256": "1a90fa3a5d819bcff55f3ae7a51ab53ef658d6d347d28d9c4986db9e484c3fe0"
   },
   {
    "path": "tools/make_wall_ar.py",

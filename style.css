@@ -82,3 +82,41 @@ h1,h2{hyphens:manual;overflow-wrap:break-word}
 .wall-nav .wall-open{grid-column:1/-1;justify-content:flex-start;color:var(--red);border-color:var(--red)}
 .wall-nav .wall-open:hover{background:var(--red);color:#fff}
 .map-credit{margin-top:8px}
+
+/* ===== Редизайн: бренд MoscowWalks, спокойная типографика ===== */
+:root{--ink:#1c1c1a;--paper:#fbfbf9;--muted:#5d5d58;--rule:#dcdcd6;--red:#c93a2b;--deep:#9f2c20;--soft:#f0f0ec}
+.identity{display:inline-flex;align-items:center;gap:12px;color:var(--ink);letter-spacing:0}
+.identity img{display:block;height:40px;width:auto}
+.identity span{font:650 19px/1 var(--sans);letter-spacing:-.01em}
+.identity:hover{color:var(--ink)}.identity:hover span{color:var(--red)}
+h1,h2,h3{letter-spacing:-.012em;font-weight:600}
+.hero h1{letter-spacing:-.02em;line-height:1.04}
+.hero h1 em{color:inherit;font-weight:inherit}
+.section-title h2,.subsection h1,.detail-head h1{letter-spacing:-.018em}
+.eyebrow{font:500 14px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--muted)}
+.aside-label{font:600 14px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--muted)}
+.num{color:var(--muted)}
+.route-list a:hover .num{color:var(--red)}
+.mast .for-guide{border-color:var(--ink);color:var(--ink);font-weight:550}
+.mast .for-guide:hover{background:var(--ink);color:#fff}
+.secondary,.actions .whole{border-color:var(--ink);color:var(--ink)}
+.secondary:hover,.actions .whole:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stage .load{border-color:var(--ink);color:var(--ink);font-weight:550}
+.stage .load:hover{background:var(--ink);color:#fff}
+.wall-nav>button{color:var(--ink)}.wall-nav>button:hover{border-color:var(--ink)}
+.wall-nav .wall-open{border-color:var(--ink);color:var(--ink)}
+.wall-nav .wall-open:hover{background:var(--ink);color:#fff}
+.years button[aria-pressed=true]{color:var(--ink)}
+.years button[aria-pressed=true]::after{background:var(--ink);height:2px}
+.stage{background:#efefeb}.photo img{background:#efefeb}
+.hero-photo{background:#e6e6e1}.hero-fig img{border-color:var(--rule)}
+.tour-say{border-left:0;background:var(--soft);padding:14px 16px}
+.model-note{background:rgba(251,251,249,.95);border-left:0;border-top:2px solid var(--ink)}
+.model-note.hyp{border-top-color:var(--red)}
+.handoff{background:#fff}
+.demo{border-top-color:var(--rule)}
+.was-here{animation-name:here2}@keyframes here2{from{background:#f3e3dc}to{background:transparent}}
+@media(max-width:660px){.identity img{height:34px}.identity span{font-size:17px}.mast .for-guide{border-color:var(--ink)}}
+@media(max-width:430px){.identity img{height:30px}}
+.stage{background:#eae5db}
+h1,h2,h3,.hero h1,.section-title h2,.subsection h1,.detail-head h1{font-weight:500}

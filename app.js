@@ -42,7 +42,7 @@ function nativeLink(o,y,mini){
   const im=E('img');im.src=mini?'ar-mini.svg':'ar-open.svg';im.alt='Поставить в AR · '+o.title+' · '+y;im.width=mini?100:180;im.height=mini?44:46;a.append(im);return a;
  }
  if(d==='ios-files')return A(v.usdz,mini?'USDZ ↓':'Открыть USDZ на iPad или iPhone','secondary');
- if(mini)return A(path(o,y)+'/3d','3D →','secondary');
+ if(mini)return A(path(o,y)+'/3d','3D','secondary');
  return null;
 }
 function note(t,c){return E('p',c||'caption',t);}
@@ -80,11 +80,11 @@ function home(animate){
  const list=$('route-list');list.replaceChildren();const keys=ordered(year).filter(k=>k!=='wall');
  $('route-count').textContent=keys.length+' остановок в срезе '+year+' года и макет всей стены. Номера одинаковы для обоих лет.';
  const w=O.wall,wl=E('li','whole-row'),wa=A(path(w,year),'');wa.dataset.slug=w.slug;
- wa.append(E('span','num','↗'),E('span','',w.title+' · макет '+year),E('span','tail','→'));wl.append(wa);list.append(wl);
+ wa.append(E('span','num',''),E('span','',w.title+' · макет '+year));wl.append(wa);list.append(wl);
  for(const k of keys){
   const o=O[k],li=E('li'),a=A(path(o,year),'');a.dataset.slug=o.slug;
   const name=E('span','name',o.title);if(o.type==='Поздний проезд')name.append(E('small','',' · поздний проезд'));
-  a.append(E('span','num',pad(o.n)),name,E('span','tail','→'));li.append(a);list.append(li);
+  a.append(E('span','num',pad(o.n)),name);li.append(a);list.append(li);
  }
  routeMap(year);if(animate)fade($('route-body'),250);
 }
@@ -124,7 +124,7 @@ function quickGuide(){
   const o=O[k],v=o.versions[year],{h}=sizeText(v),row=E('div','field-row');row.dataset.slug=o.slug;
   const a=A(path(o,year)+(d==='other'?'/3d':''),'','field-name');
   a.append(E('span','',o.title),E('small','',(k==='wall'?'Весь маршрут на одной плоскости':o.location)+' · 1:'+v.scale+', высота '+h+' см'));
-  row.append(E('span','num',k==='wall'?'↗':pad(o.n)),a,nativeLink(o,year,true));list.append(row);
+  row.append(E('span','num',k==='wall'?'':pad(o.n)),a,nativeLink(o,year,true));list.append(row);
  }
  demoPlan();
 }
@@ -251,7 +251,7 @@ async function wallNav(view,y,ui){
  }
  function mark(k){
   wallFocus=k;sel.value=k;for(const i of ids)pins[i].classList.toggle('on',i===k);
-  if(k){const o=O[k];open.href=path(o,y)+(device()==='other'?'/3d':'');open.textContent='Открыть: '+o.title+' →';open.hidden=false;status.textContent=o.n+' · '+o.title+' · '+y+'. Вращайте вокруг башни или переходите к соседней.';}
+  if(k){const o=O[k];open.href=path(o,y)+(device()==='other'?'/3d':'');open.textContent='Открыть: '+o.title;open.hidden=false;status.textContent=o.n+' · '+o.title+' · '+y+'. Вращайте вокруг башни или переходите к соседней.';}
   else{open.hidden=true;status.textContent='Вся стена на плане Хотева. Коснитесь номера на макете или выберите башню в списке.';}
   place();
  }
@@ -279,7 +279,7 @@ function detail(o,y,missing,auto3d){
  const v=o.versions[y],cols=E('div','detail-columns'),visual=E('div','visual'),stage=E('div','stage'),poster=E('img');
  poster.src=v.poster;poster.alt='Реконструкция · '+o.title+' · '+y+'. Снимок модели';poster.width=1200;poster.height=790;poster.decoding='async';
  const web=E('div','webgl'),status=E('p','status');status.setAttribute('role','status');const modelbar=E('div','modelbar');modelbar.hidden=true;
- const go=btn('Вращать в 3D',openScene,'secondary load');go.append(E('span','arr',' ↻'));
+ const go=btn('Вращать в 3D',openScene,'secondary load');
  const mn=modelNote(o,y);const badge=mn?E('p','model-note'+(mn.hyp?' hyp':''),mn.t):null;
  stage.append(poster,web,go);if(badge)stage.append(badge);visual.append(stage,modelbar,status);
  const {x,h,z}=sizeText(v);visual.append(note('Масштаб 1:'+v.scale+' · '+x+' × '+z+' см в плане · высота '+h+' см при открытии в AR. Масштаб можно изменить.','dims'));
