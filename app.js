@@ -110,7 +110,7 @@ function demoPlan(){
   const dv=device();if(step.ar&&(dv==='apple'||(dv==='android'&&location.protocol==='https:'))){li.append(nativeLink(bySlug[step.slug],step.y,true));}
   ol.append(li);
  }
- d.append(ol,note('Слова на экране — редакторский текст путеводителя. Переходы выполняет экскурсовод.','caption'));box.append(d);
+ d.append(ol);box.append(d);
 }
 function quickGuide(){
  fillYears($('field-years'),year,{1629:true,1913:true},v=>{if(v!==year){year=v;quickGuide();fade($('field-list'),250);}});
@@ -132,11 +132,10 @@ function quickGuide(){
 /* ---------- фото ---------- */
 function showPhoto(r){
  const dialog=E('dialog','lightbox'),bar=E('div','lightbox-bar');dialog.setAttribute('aria-label',r.title);
- const close=btn('Закрыть ×',()=>dialog.close(),'secondary');bar.append(E('span','eyebrow',r.kind+' · '+r.date),close);
+ const close=btn('Закрыть ×',()=>dialog.close(),'secondary');bar.append(E('span','eyebrow',r.date||''),close);
  const image=E('img');image.src=r.web;image.alt=r.title;
- const caption=E('div','lightbox-cap'),txt=E('div');txt.append(E('h2','',r.title),E('p','',[r.date,r.credit].filter(Boolean).join(' · ')));
- if(r.license)txt.append(E('p','license',r.license));
- caption.append(txt,ext(r.url,'Карточка источника ↗','plain-link'));
+ const caption=E('div','lightbox-cap'),txt=E('div');txt.append(E('h2','',r.title),E('p','',r.date||''));
+ caption.append(txt);
  dialog.append(bar,image,caption);document.body.append(dialog);
  if(typeof dialog.showModal!=='function'){dialog.remove();window.open(r.web,'_blank','noopener');return;}
  const opener=document.activeElement;
@@ -147,7 +146,7 @@ function showPhoto(r){
 function plate(r){
  const f=E('figure','photo'),a=btn('',()=>showPhoto(r),'photo-trigger');a.setAttribute('aria-label','Рассмотреть крупно · '+r.title);
  const im=E('img');im.src=r.web;im.alt=r.title;im.loading='lazy';im.decoding='async';im.width=480;im.height=320;
- const cap=E('figcaption');cap.append(E('b','',r.title),E('span','',[r.date,r.credit,r.kind].filter(Boolean).join(' · ')));a.append(im);f.append(a,cap);return f;
+ const cap=E('figcaption');cap.append(E('b','',r.title),E('span','',r.date||''));a.append(im);f.append(a,cap);return f;
 }
 function exhibitList(photos){
  const ul=E('ul','museum');
@@ -158,8 +157,6 @@ function gallery(){
  const g=$('gallery');g.replaceChildren();const grid=E('div','gallery-grid');
  // Только записи с publish: true; повтор снимка Найдёнова (R03 = I03) не дублируем.
  Object.values(D.media).filter(r=>r.publish!==false&&r.id!=='R03').forEach(r=>grid.append(plate(r)));g.append(grid);
- const d=E('details','archive-index'),sum=E('summary','','Фотовыставка «История России в фотографиях» · '+D.exhibition.length+' карточек хранителей');
- d.append(sum,note('Ссылки ведут на музейные записи. Имена фотографов и даты указаны по карточкам; копии этих снимков в комплект не включены.','caption'),exhibitList(D.exhibition));g.append(d);
 }
 function details(label,body){const el=E('details'),summary=E('summary','',label);el.append(summary,typeof body==='string'?note(body):body);return el;}
 function sources(o){
@@ -236,8 +233,7 @@ async function wallNav(view,y,ui){
  const prev=btn('‹',()=>step(-1)),next=btn('›',()=>step(1));prev.setAttribute('aria-label','Предыдущая башня');next.setAttribute('aria-label','Следующая башня');
  const open=A('#','','secondary wall-open');open.hidden=true;
  sel.onchange=()=>go(sel.value);bar.append(prev,sel,next,open);
- const credit=note('Подложка — лист плана А. Хотева, 1852–1853 (общественное достояние)'+(y===1629?'; застройка на нём — середины XIX века, стена — в облике 1629 года':'')+'. '+(badge?badge.textContent+' ':'')+'В AR макет стоит на этом же листе, на подставке.','caption map-credit');
- visual.insertBefore(bar,modelbar);visual.insertBefore(credit,modelbar);
+ visual.insertBefore(bar,modelbar);
  keys.textContent='Клавиши в окне модели: ← → поворот, + − масштаб, 0 вся стена, PageUp / PageDown — соседняя башня.';
  view.renderer.domElement.addEventListener('keydown',ev=>{const d={PageDown:1,']':1,PageUp:-1,'[':-1}[ev.key];if(d){ev.preventDefault();step(d);}});
  const v=new T.Vector3();
@@ -280,7 +276,7 @@ function detail(o,y,missing,auto3d){
  poster.src=v.poster;poster.alt='Реконструкция · '+o.title+' · '+y+'. Снимок модели';poster.width=1200;poster.height=790;poster.decoding='async';
  const web=E('div','webgl'),status=E('p','status');status.setAttribute('role','status');const modelbar=E('div','modelbar');modelbar.hidden=true;
  const go=btn('Вращать в 3D',openScene,'secondary load');
- const mn=modelNote(o,y);const badge=mn?E('p','model-note'+(mn.hyp?' hyp':''),mn.t):null;
+ const badge=null;
  stage.append(poster,web,go);if(badge)stage.append(badge);visual.append(stage,modelbar,status);
  const {x,h,z}=sizeText(v);visual.append(note('Масштаб 1:'+v.scale+' · '+x+' × '+z+' см в плане · высота '+h+' см при открытии в AR. Масштаб можно изменить.','dims'));
  for(const [op,label,alt] of [['left','↶','Повернуть влево'],['right','↷','Повернуть вправо'],['in','+','Приблизить'],['out','−','Отдалить'],['home','Исходный вид','Вернуть исходный вид']]){
@@ -312,10 +308,7 @@ function detail(o,y,missing,auto3d){
  cols.append(visual,copy);section.append(cols);
  const foot=E('div','detail-foot'),leftFoot=E('div'),right=E('div','evidence'),strip=E('div','filmstrip');
  leftFoot.append(E('h2','','Из архива'));for(const id of o.photos.slice(0,4))strip.append(plate(D.media[id]));leftFoot.append(strip);
- if(o.photos.every(n=>['план','живопись','чертёж'].includes(D.media[n].kind)))leftFoot.append(note('Для этого места есть только планы или изобразительные источники; так они и подписаны.','caption'));
- if(o.archiveIds.length)leftFoot.append(details('Ещё в музейных собраниях',exhibitList(o.archiveIds.map(n=>D.exhibition.find(p=>p.id===n)).filter(Boolean))));
- right.append(E('h2','','Как мы это знаем'),details('Что подтверждено',o.known),details('Что восстановлено приблизительно',o.inferred),details('Хронология',o.chron),details('Источники и листы',sources(o)));
- foot.append(leftFoot,right);section.append(foot);
+ foot.append(leftFoot);section.append(foot);
  const ids=ordered(y),idx=ids.indexOf(o.id),nav=E('nav','adjacent');nav.setAttribute('aria-label','Соседние остановки маршрута');
  if(idx>0){const prev=O[ids[idx-1]],a=A(path(prev,y),'');a.append(E('small','','← Ранее на маршруте'),E('span','',prev.title));nav.append(a);}
  if(idx<ids.length-1){const next=O[ids[idx+1]],a=A(path(next,y),'');a.append(E('small','','Дальше по маршруту →'),E('span','',next.title));nav.append(a);}

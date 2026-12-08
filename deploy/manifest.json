@@ -22,8 +22,8 @@
   },
   {
    "path": "app.js",
-   "size": 32378,
-   "sha256": "521195c25182d2211f499015dd6d5c28f217222da0dc2c724f6f7c763c67bb17"
+   "size": 30206,
+   "sha256": "367a9a6c1a5171c748c77bfe9f776fc2fdec6ef20a78e6fff57770fea098f1b0"
   },
   {
    "path": "ar-mini.svg",
@@ -37,8 +37,8 @@
   },
   {
    "path": "catalog.js",
-   "size": 88278,
-   "sha256": "52847f4dba9c5eab6264dde0b0bbbfb451dbbd9a0ec0bf64ba8e4c03c60206a5"
+   "size": 87970,
+   "sha256": "a348e6be576f514db09f46291b4b1c4451354a3be32fd509b70ed733e1a80508"
   },
   {
    "path": "deploy/README.md",
@@ -117,8 +117,8 @@
   },
   {
    "path": "index.html",
-   "size": 6967,
-   "sha256": "8e28be116d99087c73cd3b8dd57d86bea7291fd58ed360b03de04bd73eff1957"
+   "size": 5844,
+   "sha256": "a9867c41054ef9107bffc8b1a68314ad0c4536a6ce316b3d33561b7136589e92"
   },
   {
    "path": "media/C01.webp",
@@ -722,8 +722,8 @@
   },
   {
    "path": "style.css",
-   "size": 22147,
-   "sha256": "d858271d2f6b06f891c3e981f31d49570a612ff7aea0e432dc934c749e217245"
+   "size": 22452,
+   "sha256": "1c808c3bfea57017a131faa06ff6fc1762ae87571ecbb694ac15291dd8ce3fef"
   },
   {
    "path": "tools/make_wall_ar.py",
