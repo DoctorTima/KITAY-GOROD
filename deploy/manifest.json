@@ -237,8 +237,8 @@
   },
   {
    "path": "models/bird-1629.usdz",
-   "size": 205528,
-   "sha256": "cddbf662830b32709f06f0e00a7d2a47c8f98b6020446e159cd29e6271a91a55"
+   "size": 205424,
+   "sha256": "1bc529593317a92760e6354564d7079711f1c7686cbd6e6183df72a5dd8a802b"
   },
   {
    "path": "models/bird-1913.glb",
@@ -247,8 +247,8 @@
   },
   {
    "path": "models/bird-1913.usdz",
-   "size": 197783,
-   "sha256": "d07335dde9864d4a6d7f9cc04bbe2c3b8a791a4ec2055939575bf29eeff13e44"
+   "size": 197641,
+   "sha256": "6854744a8567b6a4777e1a26a2c7bfb7a935913687b769a1e9406dfa2c7e13db"
   },
   {
    "path": "models/bog-1629.glb",
@@ -257,8 +257,8 @@
   },
   {
    "path": "models/bog-1629.usdz",
-   "size": 56284,
-   "sha256": "afb25f93e11f965368ed419e01179679d09cd7ab36d7ffc557d799e83ee4d2ad"
+   "size": 56146,
+   "sha256": "5fe1384b19210a8ed9265f5c359d5dec907dc040a3892f7009b4e0cc4e5afdbe"
   },
   {
    "path": "models/bog-1913.glb",
@@ -267,8 +267,8 @@
   },
   {
    "path": "models/bog-1913.usdz",
-   "size": 83990,
-   "sha256": "e5ff581212eaf2c0e54db862f3ef844347bebe7a2f92b0cc0f5eda37760680d5"
+   "size": 83985,
+   "sha256": "6635bd9979b9d797f659e347477496c266ebc8819e0795b7dcb529514b66f0fa"
   },
   {
    "path": "models/cornerN-1629.glb",
@@ -277,8 +277,8 @@
   },
   {
    "path": "models/cornerN-1629.usdz",
-   "size": 160116,
-   "sha256": "fa3adcbdbd8c7882f3ce2629eaf68080281a2bd56d2f81712027294f9264347d"
+   "size": 160097,
+   "sha256": "d618509bebcbe9fd1fd02c1287673f48f82773b3e7b0e1c9153c5a3a7831fa31"
   },
   {
    "path": "models/cornerN-1913.glb",
@@ -287,8 +287,8 @@
   },
   {
    "path": "models/cornerN-1913.usdz",
-   "size": 186564,
-   "sha256": "620aaa6afa2d068026d7ccd33da685a3be63dac2a6a00a1da2ef137098a59620"
+   "size": 186412,
+   "sha256": "ffafd15900c7f41b6ef427c5def51ac6b92289f0d7ad57c4726bbee12cc1c288"
   },
   {
    "path": "models/cornerS-1629.glb",
@@ -297,8 +297,8 @@
   },
   {
    "path": "models/cornerS-1629.usdz",
-   "size": 197516,
-   "sha256": "537d2ce0c8cb142d63ca22876f172252cd3570860b32f48aa5cbb4a835f991de"
+   "size": 197414,
+   "sha256": "22dcf2cf215829ae9feec3417b014f4b38e25598c1a71f8086373bdf15fa61b7"
   },
   {
    "path": "models/cornerS-1913.glb",
@@ -307,8 +307,8 @@
   },
   {
    "path": "models/cornerS-1913.usdz",
-   "size": 160469,
-   "sha256": "2ca5b8e3499695c57f177c4cf2dda2a6c005c6e7017535a2826c8c9bfbe79f7a"
+   "size": 160451,
+   "sha256": "5c57da4c38f55a4014db351253f4842c35f4d07da14a85cb7f8f87e05806e39f"
   },
   {
    "path": "models/ilya-1629.glb",
@@ -317,8 +317,8 @@
   },
   {
    "path": "models/ilya-1629.usdz",
-   "size": 145269,
-   "sha256": "c59a9560963299ff941a8f6221125ca757d64f764e7e371d3b05ff6a8459721e"
+   "size": 145131,
+   "sha256": "256d81e341ab374dd5c0563901065d9e0197eaf89a6d9d3acf75ed8982dbd8af"
   },
   {
    "path": "models/ilya-1913.glb",
@@ -327,8 +327,8 @@
   },
   {
    "path": "models/ilya-1913.usdz",
-   "size": 311418,
-   "sha256": "04e56f6b87b06ecb7a0e8b4db47d864f9782aea3ef2275512c5c73cba7ca2568"
+   "size": 311234,
+   "sha256": "7beb2ff2ee891d9952a671dd7f7cd95bae74c327d170c65ca9bc354de20f8c93"
   },
   {
    "path": "models/kos-1629.glb",
@@ -337,8 +337,8 @@
   },
   {
    "path": "models/kos-1629.usdz",
-   "size": 145272,
-   "sha256": "e5c3a3df5bcf086cd4f8d3b7d6952e433d5d544c970a42cd542d6949611aaf8c"
+   "size": 145141,
+   "sha256": "80a4326eb684f0eb0e123248d4959a3ed1ec83e1568ff672cc13ff0490411432"
   },
   {
    "path": "models/kos-1913.glb",
@@ -347,8 +347,8 @@
   },
   {
    "path": "models/kos-1913.usdz",
-   "size": 144449,
-   "sha256": "6ad34b27eecc61429f8bbaa086e1111e2ce68bb5a0e71dfd5e7afc185eb49c44"
+   "size": 144328,
+   "sha256": "0f338f3d93a6f3f7fc0f468935129c6928821842fb90af12e6deb00a7f25de90"
   },
   {
    "path": "models/mnog-1629.glb",
@@ -357,8 +357,8 @@
   },
   {
    "path": "models/mnog-1629.usdz",
-   "size": 116094,
-   "sha256": "914beca5f67c6509a13f71b7e8f9394dd1e19d4a1c0d0905fa34fe7d2c12fd91"
+   "size": 115959,
+   "sha256": "5b61f371c83cb2b6ec4f4034978d3913bf00eae8d32ad0e85046d61adc731e68"
   },
   {
    "path": "models/mnog-1913.glb",
@@ -367,8 +367,8 @@
   },
   {
    "path": "models/mnog-1913.usdz",
-   "size": 121418,
-   "sha256": "b1ce1e39759d22cdf8726f7c2ac4cafd6c4d9cd1947e75072cd3b89707e26d37"
+   "size": 121267,
+   "sha256": "157b3036875ec0418cdfe0d5ba79c82a9561f2590743aeaa6f438c4f1cdc628e"
   },
   {
    "path": "models/newnik-1913.glb",
@@ -377,8 +377,8 @@
   },
   {
    "path": "models/newnik-1913.usdz",
-   "size": 36971,
-   "sha256": "01c1237d8e9f588a56043728ada8ab18596be38706c667e3570412b787aac9c6"
+   "size": 37005,
+   "sha256": "89a44429aaa9706370f2ce61ccebeb196d65cc94ecec31c0d7fdade24f9bd6ff"
   },
   {
    "path": "models/nikola-1629.glb",
@@ -387,8 +387,8 @@
   },
   {
    "path": "models/nikola-1629.usdz",
-   "size": 207062,
-   "sha256": "aa80b68de04bc46cc343fa1cca5a978f6e305093c521a1d316a1260a2098bf91"
+   "size": 206957,
+   "sha256": "73ec4d77b72fed1378ce493b3be96034b3d537f72c97636cb66f6cf9a2f419f8"
   },
   {
    "path": "models/nikola-1913.glb",
@@ -397,8 +397,8 @@
   },
   {
    "path": "models/nikola-1913.usdz",
-   "size": 129314,
-   "sha256": "39d726d9525584e1f28dae6940008aee36d7f94ab659597544fea0728174fc4a"
+   "size": 129181,
+   "sha256": "cdbcb573a6c9243fcac2eb7dbae5e1352442cd106c1547d58b96cb334d31f65b"
   },
   {
    "path": "models/pskov-1913.glb",
@@ -407,8 +407,8 @@
   },
   {
    "path": "models/pskov-1913.usdz",
-   "size": 85406,
-   "sha256": "da0bec0c1609442bb8dc7d33887d5ea7602db6bcd49faf56035e10bd44d59898"
+   "size": 85333,
+   "sha256": "4f97cc484f0e7139fd539c86c43ec626038875ca633490442b1b2474099bebbb"
   },
   {
    "path": "models/tret-1913.glb",
@@ -417,8 +417,8 @@
   },
   {
    "path": "models/tret-1913.usdz",
-   "size": 1574117,
-   "sha256": "74e88254de22828f772009339f03a89b06998c428e3e9e7bee96c4d1449028b8"
+   "size": 1573956,
+   "sha256": "8a99a32e8c12fb3ebbd410533a124d4753b8bb266b081a6e69d7a5a78a9cc41f"
   },
   {
    "path": "models/tro-1629.glb",
@@ -427,8 +427,8 @@
   },
   {
    "path": "models/tro-1629.usdz",
-   "size": 96354,
-   "sha256": "1614d451bfb724834b085394164509e417b0cacac52321f61edb5a558e0fa33f"
+   "size": 96226,
+   "sha256": "5fbdde1f39ff09eb9545e74937851ade30c1c977c956c4cd705784c4f5e26922"
   },
   {
    "path": "models/tro-1913.glb",
@@ -437,8 +437,8 @@
   },
   {
    "path": "models/tro-1913.usdz",
-   "size": 89237,
-   "sha256": "4281060abd111f1cb620669424e558c06c6835c8c54d3b84caa771625c23fd35"
+   "size": 89109,
+   "sha256": "18a5ee654f4637dc63b839287da8c2607fb8fb71ae7dbd08d84f10d88482f8c2"
   },
   {
    "path": "models/var-1629.glb",
@@ -447,8 +447,8 @@
   },
   {
    "path": "models/var-1629.usdz",
-   "size": 145270,
-   "sha256": "7b7dc32aebebca9fe9f400577e5d27d23000ba29a9d4f92769f06fd0c5cb8082"
+   "size": 145132,
+   "sha256": "020c4d6eaf1eb6eb4a6b8c6c5a279e009e7ce7960c33331b24181c85bc6597ee"
   },
   {
    "path": "models/var-1913.glb",
@@ -457,8 +457,8 @@
   },
   {
    "path": "models/var-1913.usdz",
-   "size": 256284,
-   "sha256": "f00a1ab2b3ae39f033267966f139b9e248b60ce3ea4cafed7bb0c1446960212f"
+   "size": 256119,
+   "sha256": "108d11bf7191f5a037372114e8a7552a8291bf682c178decbec3db7f99f782cd"
   },
   {
    "path": "models/vlad-1629.glb",
@@ -467,8 +467,8 @@
   },
   {
    "path": "models/vlad-1629.usdz",
-   "size": 195154,
-   "sha256": "69018a6cb56a447646ca8963207141b7194ee86131f96eae5e7b3dcfe10a0fd7"
+   "size": 195015,
+   "sha256": "abb21a23abc566e048c63ec5e7ea49c6a8fac2d9f9eeab7b14965d94fc750a06"
   },
   {
    "path": "models/vlad-1913.glb",
@@ -477,8 +477,8 @@
   },
   {
    "path": "models/vlad-1913.usdz",
-   "size": 1024026,
-   "sha256": "ee29c421e18495ff2f10562e0cef7c3ae31bd141a797b605c49a12ca7156b909"
+   "size": 1023768,
+   "sha256": "b586b9a653c62be94d78ecc6efcc33074d97ad05b2d6c62a85a32e7fae2eff77"
   },
   {
    "path": "models/vos-1629.glb",
@@ -487,8 +487,8 @@
   },
   {
    "path": "models/vos-1629.usdz",
-   "size": 163164,
-   "sha256": "539adad571ee34826fdecf35b8108325b3b334254ecfadf4701aea0a12f4f0d0"
+   "size": 163038,
+   "sha256": "ba0c286ca77778c569be9c854b415f8d1933b05ef94ea6eafc9f2fe5e862d04a"
   },
   {
    "path": "models/vos-1913.glb",
@@ -497,8 +497,8 @@
   },
   {
    "path": "models/vos-1913.usdz",
-   "size": 810224,
-   "sha256": "9e5bc243226b064823ab09ec2655688c35cf2511a9ae8d4b73b8c23af322d55d"
+   "size": 810048,
+   "sha256": "1164a7c1427ccbd4a58417ee7c30e8e9449e1622e3ee021b576a852a43bf97b0"
   },
   {
    "path": "models/wall-1629-ar.glb",
@@ -507,8 +507,8 @@
   },
   {
    "path": "models/wall-1629-ar.usdz",
-   "size": 3060654,
-   "sha256": "42eca905746edd58d8db90d4b870d1435672105f1530c1a4e1af97b04fd043c9"
+   "size": 3074001,
+   "sha256": "c1d6a0f489e512816a03fef13096d9396c59d611fdd7c6c596e12a9c71a05150"
   },
   {
    "path": "models/wall-1629.glb",
@@ -522,8 +522,8 @@
   },
   {
    "path": "models/wall-1913-ar.usdz",
-   "size": 6118007,
-   "sha256": "08cc0115fb5c586d0940420e89cf1879a3a5812f4c62856ae3b0799886bfe452"
+   "size": 6126022,
+   "sha256": "dd5edcbbe9aaf65b2aea62c88140efc3b911d792a86bbf748366ee0691a0fe23"
   },
   {
    "path": "models/wall-1913.glb",
@@ -537,8 +537,8 @@
   },
   {
    "path": "models/water-1629.usdz",
-   "size": 171503,
-   "sha256": "9012d87627c3218bbd75da12dbc780341d9390b7fb1cce2c8a1e02db7bc40701"
+   "size": 171368,
+   "sha256": "3f8dd2c838674f4ac0499cf728a58add561bb17e10864836886a2513714b0048"
   },
   {
    "path": "models/zai-1629.glb",
@@ -547,8 +547,8 @@
   },
   {
    "path": "models/zai-1629.usdz",
-   "size": 205529,
-   "sha256": "0e61d11e5684dae2a98bc49afedbb0539c84c4e16137695fde2caf5b9f7eaed1"
+   "size": 205425,
+   "sha256": "84bf400d3fe1b31482dd3e4ed63e0f640562ffdb9d95e4873a97bdc1d18aa787"
   },
   {
    "path": "models/zai-1913.glb",
@@ -557,8 +557,8 @@
   },
   {
    "path": "models/zai-1913.usdz",
-   "size": 190565,
-   "sha256": "5a8aa09403edb5890f2f818b1e75a54672c29c6bee16e3e8d4b8baed3e658c51"
+   "size": 190543,
+   "sha256": "40d5393ae7c5d54af6bf97d7507fdc72b81532fc22db3d2e54ce2e0ab1fd20ff"
   },
   {
    "path": "posters/bird-1629.webp",
@@ -726,9 +726,14 @@
    "sha256": "1c808c3bfea57017a131faa06ff6fc1762ae87571ecbb694ac15291dd8ce3fef"
   },
   {
+   "path": "tools/fix_usdz_quicklook.py",
+   "size": 3933,
+   "sha256": "61a53959a9db244a64b199d15425f6a8fe468fe6a34b69a93e5d4aad423c3879"
+  },
+  {
    "path": "tools/make_wall_ar.py",
-   "size": 17332,
-   "sha256": "a35d88ab8cec6ff197256ad1089ba90c7a15e270539b22ab6441614d96bd9b2b"
+   "size": 17574,
+   "sha256": "ac71c674af1b29f1ae017d220399ecf55ec99029fea3091e3c8e90d14c30ca8e"
   },
   {
    "path": "vendor/GLTFLoader.js",

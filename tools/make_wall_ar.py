@@ -14,6 +14,9 @@ models/wall-1913-ar.usdz. Исходные wall-<год>.glb и wall-<год>.us
 - рельеф стоит на подставке с ровным дном, как музейный макет на столе.
 
 Нужны: numpy, pillow, usd-core (pip install numpy pillow usd-core) и node.js.
+
+После генерации прогоните USDZ через tools/fix_usdz_quicklook.py — иначе в Quick Look
+детали будут фиолетовыми (материалы у экземпляров не находятся).
 """
 import io
 import json
